@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Business Vocabulary Spelling Bee</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #fdf6e3, #ffe9b3);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    padding: 36px 40px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+  }
+  h1 {
+    font-size: 22px;
+    color: #b8860b;
+    margin-bottom: 4px;
+  }
+  .sub {
+    color: #999;
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  .progress {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 10px;
+  }
+  .thai {
+    font-size: 30px;
+    font-weight: bold;
+    color: #333;
+    margin: 14px 0 6px;
+  }
+  .phonetic {
+    font-size: 15px;
+    color: #aaa;
+    margin-bottom: 18px;
+  }
+  .listen-btn {
+    background: #ffb347;
+    border: none;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 20px;
+    transition: transform 0.15s;
+  }
+  .listen-btn:hover { transform: scale(1.05); }
+  input[type=text] {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: 2px solid #eee;
+    text-align: center;
+    outline: none;
+    margin-bottom: 14px;
+  }
+  input[type=text]:focus { border-color: #ffb347; }
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  button.action {
+    border: none;
+    padding: 10px 22px;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .check-btn { background: #6fbf73; color: #fff; }
+  .skip-btn { background: #e0e0e0; color: #555; }
+  .feedback {
+    min-height: 26px;
+    font-size: 15px;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .correct { color: #3ba14a; }
+  .wrong { color: #e05555; }
+  .score {
+    font-size: 14px;
+    color: #777;
+    margin-top: 6px;
+  }
+  .done-screen { display: none; }
+  .done-screen h2 { color: #b8860b; }
+  .restart-btn {
+    background: #ffb347;
+    border: none;
+    color: #fff;
+    padding: 12px 26px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 14px;
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="quizScreen">
+  <h1>🐝 Spelling Bee</h1>
+  <div class="sub">Business Vocabulary (21–40) — Listen &amp; Write</div>
+  <div class="progress" id="progress">Word 1 of 20</div>
+
+  <button class="listen-btn" onclick="speakWord()">🔊 Listen Again</button>
+
+  <div>
+    <input type="text" id="answerInputEn" autocomplete="off" placeholder="Type the English word..." onkeydown="if(event.key==='Enter') document.getElementById('answerInputTh').focus()">
+    <input type="text" id="answerInputTh" autocomplete="off" placeholder="Type the Thai translation..." onkeydown="if(event.key==='Enter') checkAnswer()">
+  </div>
+
+  <div class="btn-row">
+    <button class="action check-btn" onclick="checkAnswer()">Check</button>
+    <button class="action skip-btn" onclick="skipWord()">Skip</button>
+  </div>
+
+  <div class="feedback" id="feedback"></div>
+  <div class="score" id="scoreDisplay">Score: 0 / 0</div>
+</div>
+
+<div class="card done-screen" id="doneScreen">
+  <h2>🎉 All Done!</h2>
+  <p id="finalScore" style="font-size:18px;"></p>
+  <div id="missedList" style="text-align:left; font-size:14px; color:#555; margin-top:14px;"></div>
+  <button class="restart-btn" onclick="restart()">Try Again</button>
+</div>
+
+<script>
+const words = [
+  { en: "appointment", th: "การนัดหมาย", ph: "/เออะ'พอยนฺทเม้นทฺ/" },
+  { en: "meeting", th: "การประชุม", ph: "/มี้ทิง/" },
+  { en: "deadline", th: "กำหนดส่ง", ph: "/'เด็ดลายนฺ/" },
+  { en: "follow-up", th: "การติดตามผล", ph: "/'ฟอลโล อัพ/" },
+  { en: "document", th: "เอกสาร", ph: "/'ด็อคคิวเมินทฺ/" },
+  { en: "billing", th: "การเรียกเก็บเงิน", ph: "/'บิลลิง/" },
+  { en: "proposal", th: "ข้อเสนอ", ph: "/เพรอะ'โพเซิล/" },
+  { en: "invoice", th: "ใบแจ้งหนี้", ph: "/'อินวอยซฺ/" },
+  { en: "order", th: "คำสั่งซื้อ", ph: "/'ออเดอะ/" },
+  { en: "shipment", th: "การขนส่ง", ph: "/'ชิพเมินทฺ/" },
+  { en: "request", th: "คำขอ", ph: "/ริ'เควซฺทฺ/" },
+  { en: "allocate", th: "จัดสรร", ph: "/'แอลเลอะเคท/" },
+  { en: "agreement", th: "ข้อตกลง", ph: "/เออะ'กรีเมินทฺ/" },
+  { en: "message", th: "ข้อความ", ph: "/'เม็ซซิจ/" },
+  { en: "update", th: "การปรับปรุง", ph: "/อัพ'เดท/" },
+  { en: "notice", th: "ประกาศ", ph: "/'โนทิซ/" },
+  { en: "memo", th: "บันทึกข้อความ", ph: "/'เม็มโม/" },
+  { en: "instruction", th: "คำแนะนำ", ph: "/อิน'ชตรุคเชิน/" },
+  { en: "form", th: "แบบฟอร์ม", ph: "/ฟอม/" },
+  { en: "feedback", th: "ข้อเสนอแนะ", ph: "/'ฟีดแบ็ค/" }
+];
+
+let order = [];
+let current = 0;
+let score = 0;
+let missed = [];
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function loadWord() {
+  document.getElementById('progress').textContent = `Word ${current + 1} of ${words.length}`;
+  document.getElementById('answerInputEn').value = '';
+  document.getElementById('answerInputTh').value = '';
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('answerInputEn').focus();
+  updateScore();
+  setTimeout(speakWord, 300);
+}
+
+function speakWord() {
+  const w = words[order[current]];
+  if ('speechSynthesis' in window) {
+    const utter = new SpeechSynthesisUtterance(w.en.replace('-', ' '));
+    utter.lang = 'en-US';
+    utter.rate = 0.85;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utter);
+  }
+}
+
+function checkAnswer() {
+  const w = words[order[current]];
+  const inputEn = document.getElementById('answerInputEn').value.trim().toLowerCase();
+  const inputTh = document.getElementById('answerInputTh').value.trim();
+  const feedback = document.getElementById('feedback');
+  if (inputEn === '' && inputTh === '') return;
+
+  const enCorrect = inputEn === w.en.toLowerCase();
+  const thCorrect = inputTh === w.th;
+
+  if (enCorrect && thCorrect) {
+    score++;
+    feedback.textContent = '✅ Correct! +1 point';
+    feedback.className = 'feedback correct';
+    setTimeout(nextWord, 900);
+  } else {
+    missed.push(w);
+    let issue = '';
+    if (!enCorrect && !thCorrect) issue = `English and Thai were both wrong`;
+    else if (!enCorrect) issue = `English spelling was wrong`;
+    else issue = `Thai translation was wrong`;
+    feedback.textContent = `❌ ${issue} — answer: "${w.en}" / ${w.th}`;
+    feedback.className = 'feedback wrong';
+    setTimeout(nextWord, 2000);
+  }
+  updateScore();
+}
+
+function skipWord() {
+  const w = words[order[current]];
+  missed.push(w);
+  document.getElementById('feedback').textContent = `Skipped — answer: "${w.en}" / ${w.th}`;
+  document.getElementById('feedback').className = 'feedback wrong';
+  setTimeout(nextWord, 1800);
+}
+
+function nextWord() {
+  current++;
+  if (current >= words.length) {
+    showDone();
+  } else {
+    loadWord();
+  }
+}
+
+function updateScore() {
+  document.getElementById('scoreDisplay').textContent = `Score: ${score} / ${words.length}`;
+}
+
+function showDone() {
+  document.getElementById('quizScreen').style.display = 'none';
+  const done = document.getElementById('doneScreen');
+  done.style.display = 'block';
+  document.getElementById('finalScore').textContent = `You got ${score} out of ${words.length} correct!`;
+  const missedDiv = document.getElementById('missedList');
+  if (missed.length === 0) {
+    missedDiv.innerHTML = '<strong>🌟 Perfect score! Great job!</strong>';
+  } else {
+    const uniqueMissed = [...new Map(missed.map(w => [w.en, w])).values()];
+    missedDiv.innerHTML = '<strong>Words to review:</strong><br>' +
+      uniqueMissed.map(w => `${w.en} — ${w.th}`).join('<br>');
+  }
+}
+
+function restart() {
+  score = 0;
+  current = 0;
+  missed = [];
+  order = shuffle([...Array(words.length).keys()]);
+  document.getElementById('doneScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'block';
+  loadWord();
+}
+
+order = shuffle([...Array(words.length).keys()]);
+loadWord();
+</script>
+
+</body>
+</html>
