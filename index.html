@@ -24,157 +24,440 @@
     width: 100%;
     text-align: center;
   }
-  h1 {
-    font-size: 22px;
-    color: #b8860b;
-    margin-bottom: 4px;
-  }
-  .sub {
-    color: #999;
-    font-size: 13px;
-    margin-bottom: 20px;
-  }
-  .progress {
-    font-size: 13px;
-    color: #888;
-    margin-bottom: 10px;
-  }
-  .thai {
-    font-size: 30px;
-    font-weight: bold;
-    color: #333;
-    margin: 14px 0 6px;
-  }
-  .phonetic {
-    font-size: 15px;
-    color: #aaa;
-    margin-bottom: 18px;
-  }
+  h1 { font-size: 22px; color: #b8860b; margin-bottom: 4px; }
+  h2.screen-title { font-size: 19px; color: #b8860b; margin-bottom: 18px; }
+  .sub { color: #999; font-size: 13px; margin-bottom: 20px; }
+  .progress { font-size: 13px; color: #888; margin-bottom: 10px; }
   .listen-btn {
-    background: #ffb347;
-    border: none;
-    color: #fff;
-    padding: 10px 18px;
-    border-radius: 30px;
-    font-size: 14px;
-    cursor: pointer;
-    margin-bottom: 20px;
+    background: #ffb347; border: none; color: #fff; padding: 10px 18px;
+    border-radius: 30px; font-size: 14px; cursor: pointer; margin-bottom: 20px;
     transition: transform 0.15s;
   }
   .listen-btn:hover { transform: scale(1.05); }
-  input[type=text] {
-    width: 100%;
-    padding: 12px 14px;
-    font-size: 18px;
-    border-radius: 10px;
-    border: 2px solid #eee;
-    text-align: center;
-    outline: none;
-    margin-bottom: 14px;
+  input[type=text], input[type=email], input[type=password] {
+    width: 100%; padding: 12px 14px; font-size: 18px; border-radius: 10px;
+    border: 2px solid #eee; text-align: center; outline: none; margin-bottom: 14px;
   }
-  input[type=text]:focus { border-color: #ffb347; }
-  .btn-row {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    margin-bottom: 16px;
-  }
+  input:focus { border-color: #ffb347; }
+  input:disabled { background: #f7f7f7; color: #999; }
+  .btn-row { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; }
   button.action {
-    border: none;
-    padding: 10px 22px;
-    border-radius: 10px;
-    font-size: 15px;
-    cursor: pointer;
-    font-weight: 600;
+    border: none; padding: 10px 22px; border-radius: 10px; font-size: 15px;
+    cursor: pointer; font-weight: 600;
   }
   .check-btn { background: #6fbf73; color: #fff; }
   .skip-btn { background: #e0e0e0; color: #555; }
-  .feedback {
-    min-height: 26px;
-    font-size: 15px;
-    margin-bottom: 10px;
-    font-weight: 600;
-  }
+  .continue-btn { background: #4a90d9; color: #fff; width: 100%; padding: 12px; font-size: 16px; }
+  .back-btn { background: #e0e0e0; color: #555; }
+  .save-btn { background: #6fbf73; color: #fff; }
+  .add-btn { background: #ffb347; color: #fff; }
+  .edit-btn { background: none; border: none; color: #ba8b3c; font-size: 15px; padding: 0 10px; cursor: pointer; }
+  .edit-btn:hover { color: #8c691f; }
+  .feedback { min-height: 22px; font-size: 15px; margin-bottom: 8px; font-weight: 600; }
   .correct { color: #3ba14a; }
   .wrong { color: #e05555; }
-  .score {
-    font-size: 14px;
-    color: #777;
-    margin-top: 6px;
-  }
-  .done-screen { display: none; }
+  .compare-box { text-align: left; background: #faf9f6; border-radius: 10px; padding: 12px 16px; margin-bottom: 14px; font-size: 14px; display: none; }
+  .compare-row { margin-bottom: 8px; }
+  .compare-row:last-child { margin-bottom: 0; }
+  .compare-label { color: #999; font-size: 11px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .compare-value { font-size: 15px; font-weight: 600; }
+  .compare-value.is-correct { color: #3ba14a; }
+  .compare-value.is-wrong { color: #e05555; text-decoration: line-through; }
+  .compare-answer { font-size: 14px; color: #3ba14a; font-weight: 600; }
+  .score { font-size: 14px; color: #777; margin-top: 6px; }
+  .screen { display: none; }
+  .screen.active { display: block; }
   .done-screen h2 { color: #b8860b; }
   .restart-btn {
-    background: #ffb347;
-    border: none;
-    color: #fff;
-    padding: 12px 26px;
-    border-radius: 30px;
-    font-size: 15px;
-    cursor: pointer;
-    margin-top: 14px;
+    background: #ffb347; border: none; color: #fff; padding: 12px 26px;
+    border-radius: 30px; font-size: 15px; cursor: pointer; margin-top: 14px;
   }
+  .week-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+  .week-item {
+    display: flex; align-items: center; background: #fff7e6;
+    border: 2px solid #ffe4a8; border-radius: 12px; overflow: hidden;
+  }
+  .week-btn {
+    flex: 1; background: none; border: none; padding: 14px 16px;
+    font-size: 16px; font-weight: 600; color: #444; text-align: left; cursor: pointer;
+  }
+  .week-btn:hover { background: #ffe9c2; }
+  .week-count { font-size: 12px; font-weight: 400; color: #aaa; display: block; margin-top: 2px; }
+  .week-delete {
+    background: none; border: none; color: #cc8888; font-size: 18px;
+    padding: 0 16px; cursor: pointer; align-self: stretch;
+  }
+  .week-delete:hover { color: #e05555; }
+  .add-week-btn {
+    width: 100%; background: #ffb347; border: none; color: #fff; padding: 14px;
+    border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; margin-bottom: 14px;
+  }
+  .add-week-btn:hover { transform: scale(1.02); }
+  .empty-msg { color: #aaa; font-size: 14px; margin-bottom: 16px; }
+  .loading-msg { color: #aaa; font-size: 14px; padding: 20px 0; }
+  .word-pair-row { display: flex; gap: 8px; margin-bottom: 8px; }
+  .word-pair-row input { margin-bottom: 0; font-size: 15px; padding: 10px 12px; }
+  .word-table { max-height: 220px; overflow-y: auto; text-align: left; margin: 14px 0; border-top: 1px solid #eee; }
+  .word-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px; border-bottom: 1px solid #f2f2f2; font-size: 14px; }
+  .word-row span { color: #555; }
+  .word-row .remove-word { background: none; border: none; color: #cc8888; cursor: pointer; font-size: 16px; }
+  .word-row .remove-word:hover { color: #e05555; }
+  .hint { color: #aaa; font-size: 12px; margin-top: -4px; margin-bottom: 12px; }
+
+  /* Admin login footer */
+  .admin-bar { margin-top: 16px; border-top: 1px solid #f2f2f2; padding-top: 14px; font-size: 13px; }
+  .admin-link { background: none; border: none; color: #bbb; font-size: 13px; cursor: pointer; text-decoration: underline; }
+  .admin-link:hover { color: #999; }
+  .admin-status { color: #6fbf73; font-weight: 600; }
+  .login-form { margin-top: 10px; }
+  .login-form input { font-size: 14px; padding: 9px 12px; margin-bottom: 8px; }
+  .login-error { color: #e05555; font-size: 12px; margin-bottom: 6px; min-height: 14px; }
 </style>
 </head>
 <body>
 
-<div class="card" id="quizScreen">
+<!-- HOME SCREEN -->
+<div class="card screen active" id="homeScreen">
   <h1>🐝 Spelling Bee</h1>
-  <div class="sub">Business Vocabulary (21–40) — Listen &amp; Write</div>
+  <div class="sub">Choose a week to practice</div>
+  <div id="weekListContainer"><div class="loading-msg">Loading weeks...</div></div>
+
+  <button class="add-week-btn" id="addWeekBtn" style="display:none;" onclick="showAddWeekScreen()">+ Add Week</button>
+
+  <div class="admin-bar">
+    <div id="adminLoggedOut">
+      <button class="admin-link" onclick="toggleLoginForm()">Admin Login</button>
+      <div class="login-form" id="loginForm" style="display:none;">
+        <input type="email" id="adminEmail" placeholder="Email">
+        <input type="password" id="adminPassword" placeholder="Password">
+        <div class="login-error" id="loginError"></div>
+        <button class="action save-btn" style="width:100%;" onclick="adminLogin()">Log In</button>
+      </div>
+    </div>
+    <div id="adminLoggedIn" style="display:none;">
+      <span class="admin-status">✓ Logged in as admin</span>
+      &nbsp;·&nbsp;
+      <button class="admin-link" onclick="adminLogout()">Log Out</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD / EDIT WEEK SCREEN -->
+<div class="card screen" id="addWeekScreen">
+  <h2 class="screen-title" id="weekFormTitle">Add a New Week</h2>
+  <input type="text" id="newWeekName" placeholder="Week name (e.g. Week 3)">
+  <div class="word-pair-row">
+    <input type="text" id="newWordEn" placeholder="English word">
+    <input type="text" id="newWordTh" placeholder="Thai translation">
+  </div>
+  <div class="hint">Add each word one at a time, then save the week.</div>
+  <button class="action add-btn" onclick="addWordToDraft()" style="width:100%;">+ Add Word</button>
+  <div class="word-table" id="draftWordTable"></div>
+  <div class="btn-row" style="margin-top: 10px;">
+    <button class="action save-btn" id="saveWeekBtn" onclick="saveNewWeek()">Save Week</button>
+    <button class="action back-btn" onclick="showHomeScreen()">Cancel</button>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div class="card screen" id="quizScreen">
+  <h1 id="quizWeekTitle">🐝 Spelling Bee</h1>
+  <div class="sub">Listen &amp; Write</div>
   <div class="progress" id="progress">Word 1 of 20</div>
-
   <button class="listen-btn" onclick="speakWord()">🔊 Listen Again</button>
-
   <div>
     <input type="text" id="answerInputEn" autocomplete="off" placeholder="Type the English word..." onkeydown="if(event.key==='Enter') document.getElementById('answerInputTh').focus()">
     <input type="text" id="answerInputTh" autocomplete="off" placeholder="Type the Thai translation..." onkeydown="if(event.key==='Enter') checkAnswer()">
   </div>
 
-  <div class="btn-row">
+  <div class="btn-row" id="checkSkipRow">
     <button class="action check-btn" onclick="checkAnswer()">Check</button>
     <button class="action skip-btn" onclick="skipWord()">Skip</button>
   </div>
 
   <div class="feedback" id="feedback"></div>
+
+  <div class="compare-box" id="compareBox">
+    <div class="compare-row">
+      <div class="compare-label">English — your answer</div>
+      <div class="compare-value" id="compareEnUser"></div>
+    </div>
+    <div class="compare-row" id="compareEnCorrectRow" style="display:none;">
+      <div class="compare-label">English — correct answer</div>
+      <div class="compare-answer" id="compareEnCorrect"></div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-label">Thai — your answer</div>
+      <div class="compare-value" id="compareThUser"></div>
+    </div>
+    <div class="compare-row" id="compareThCorrectRow" style="display:none;">
+      <div class="compare-label">Thai — correct answer</div>
+      <div class="compare-answer" id="compareThCorrect"></div>
+    </div>
+  </div>
+
+  <button class="action continue-btn" id="continueBtn" style="display:none;" onclick="continueToNext()">Continue →</button>
+
   <div class="score" id="scoreDisplay">Score: 0 / 0</div>
+  <button class="action back-btn" style="margin-top:10px;" onclick="showHomeScreen()">← Back to Weeks</button>
 </div>
 
-<div class="card done-screen" id="doneScreen">
+<!-- DONE SCREEN -->
+<div class="card screen done-screen" id="doneScreen">
   <h2>🎉 All Done!</h2>
   <p id="finalScore" style="font-size:18px;"></p>
   <div id="missedList" style="text-align:left; font-size:14px; color:#555; margin-top:14px;"></div>
-  <button class="restart-btn" onclick="restart()">Try Again</button>
+  <button class="restart-btn" onclick="restartCurrentWeek()">Try Again</button>
+  <button class="action back-btn" style="margin-top:10px; display:block; width:100%;" onclick="showHomeScreen()">← Back to Weeks</button>
 </div>
 
-<script>
-const words = [
-  { en: "appointment", th: "การนัดหมาย", ph: "/เออะ'พอยนฺทเม้นทฺ/" },
-  { en: "meeting", th: "การประชุม", ph: "/มี้ทิง/" },
-  { en: "deadline", th: "กำหนดส่ง", ph: "/'เด็ดลายนฺ/" },
-  { en: "follow-up", th: "การติดตามผล", ph: "/'ฟอลโล อัพ/" },
-  { en: "document", th: "เอกสาร", ph: "/'ด็อคคิวเมินทฺ/" },
-  { en: "billing", th: "การเรียกเก็บเงิน", ph: "/'บิลลิง/" },
-  { en: "proposal", th: "ข้อเสนอ", ph: "/เพรอะ'โพเซิล/" },
-  { en: "invoice", th: "ใบแจ้งหนี้", ph: "/'อินวอยซฺ/" },
-  { en: "order", th: "คำสั่งซื้อ", ph: "/'ออเดอะ/" },
-  { en: "shipment", th: "การขนส่ง", ph: "/'ชิพเมินทฺ/" },
-  { en: "request", th: "คำขอ", ph: "/ริ'เควซฺทฺ/" },
-  { en: "allocate", th: "จัดสรร", ph: "/'แอลเลอะเคท/" },
-  { en: "agreement", th: "ข้อตกลง", ph: "/เออะ'กรีเมินทฺ/" },
-  { en: "message", th: "ข้อความ", ph: "/'เม็ซซิจ/" },
-  { en: "update", th: "การปรับปรุง", ph: "/อัพ'เดท/" },
-  { en: "notice", th: "ประกาศ", ph: "/'โนทิซ/" },
-  { en: "memo", th: "บันทึกข้อความ", ph: "/'เม็มโม/" },
-  { en: "instruction", th: "คำแนะนำ", ph: "/อิน'ชตรุคเชิน/" },
-  { en: "form", th: "แบบฟอร์ม", ph: "/ฟอม/" },
-  { en: "feedback", th: "ข้อเสนอแนะ", ph: "/'ฟีดแบ็ค/" }
-];
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import {
+  getFirestore, collection, query, orderBy, onSnapshot,
+  addDoc, updateDoc, deleteDoc, doc
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import {
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 
+const firebaseConfig = {
+  apiKey: "AIzaSyBTIINzIj1L-U6RykAg2HQp7d78n7X2vX0",
+  authDomain: "spelling-bee-51425.firebaseapp.com",
+  databaseURL: "https://spelling-bee-51425-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "spelling-bee-51425",
+  storageBucket: "spelling-bee-51425.firebasestorage.app",
+  messagingSenderId: "1010403142398",
+  appId: "1:1010403142398:web:b815c37ea83860fdaa53af"
+};
+
+const ADMIN_UID = "e1zFBUXtIqaQrBM5z98yartsNf73";
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+let weeks = [];
+let currentWeek = null;
 let order = [];
 let current = 0;
 let score = 0;
 let missed = [];
+let draftWords = [];
+let isAdmin = false;
+let editingWeekId = null; // null = adding a new week, otherwise editing this week's id
 
+/* ---------- Auth ---------- */
+onAuthStateChanged(auth, (user) => {
+  isAdmin = !!user && user.uid === ADMIN_UID;
+  updateAdminUI();
+});
+
+function toggleLoginForm() {
+  const form = document.getElementById('loginForm');
+  form.style.display = form.style.display === 'none' ? 'block' : 'none';
+}
+
+async function adminLogin() {
+  const email = document.getElementById('adminEmail').value.trim();
+  const password = document.getElementById('adminPassword').value;
+  const errorEl = document.getElementById('loginError');
+  errorEl.textContent = '';
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    document.getElementById('loginForm').style.display = 'none';
+  } catch (e) {
+    errorEl.textContent = 'Login failed — check your email and password.';
+  }
+}
+
+async function adminLogout() {
+  await signOut(auth);
+}
+
+function updateAdminUI() {
+  document.getElementById('addWeekBtn').style.display = isAdmin ? 'block' : 'none';
+  document.getElementById('adminLoggedOut').style.display = isAdmin ? 'none' : 'block';
+  document.getElementById('adminLoggedIn').style.display = isAdmin ? 'block' : 'none';
+  renderWeekList();
+}
+
+/* ---------- Firestore: live week list ---------- */
+function listenToWeeks() {
+  const weeksRef = collection(db, "weeks");
+  const q = query(weeksRef, orderBy("createdAt", "asc"));
+  onSnapshot(q, (snapshot) => {
+    weeks = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderWeekList();
+  }, (err) => {
+    console.error(err);
+    document.getElementById('weekListContainer').innerHTML =
+      '<div class="empty-msg">Could not load weeks. Check your connection or Firebase setup.</div>';
+  });
+}
+
+/* ---------- Screen switching ---------- */
+function switchScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function showHomeScreen() {
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  renderWeekList();
+  switchScreen('homeScreen');
+}
+
+function showAddWeekScreen() {
+  if (!isAdmin) return;
+  editingWeekId = null;
+  draftWords = [];
+  document.getElementById('weekFormTitle').textContent = 'Add a New Week';
+  document.getElementById('saveWeekBtn').textContent = 'Save Week';
+  document.getElementById('newWeekName').value = `Week ${weeks.length + 1}`;
+  document.getElementById('newWordEn').value = '';
+  document.getElementById('newWordTh').value = '';
+  renderDraftWords();
+  switchScreen('addWeekScreen');
+}
+
+function editWeek(weekId) {
+  if (!isAdmin) return;
+  const week = weeks.find(w => w.id === weekId);
+  if (!week) return;
+  editingWeekId = weekId;
+  draftWords = week.words.map(w => ({ en: w.en, th: w.th }));
+  document.getElementById('weekFormTitle').textContent = `Edit ${week.name}`;
+  document.getElementById('saveWeekBtn').textContent = 'Save Changes';
+  document.getElementById('newWeekName').value = week.name;
+  document.getElementById('newWordEn').value = '';
+  document.getElementById('newWordTh').value = '';
+  renderDraftWords();
+  switchScreen('addWeekScreen');
+}
+
+/* ---------- Home: render week list ---------- */
+function renderWeekList() {
+  const container = document.getElementById('weekListContainer');
+  if (weeks.length === 0) {
+    container.innerHTML = '<div class="empty-msg">No weeks yet' + (isAdmin ? '. Add one to get started!' : ' yet — check back soon.') + '</div>';
+    return;
+  }
+  const list = document.createElement('div');
+  list.className = 'week-list';
+  weeks.forEach(week => {
+    const item = document.createElement('div');
+    item.className = 'week-item';
+    const btn = document.createElement('button');
+    btn.className = 'week-btn';
+    btn.innerHTML = `${escapeHtml(week.name)}<span class="week-count">${week.words.length} word${week.words.length !== 1 ? 's' : ''}</span>`;
+    btn.onclick = () => startQuiz(week);
+    item.appendChild(btn);
+    if (isAdmin) {
+      const editBtn = document.createElement('button');
+      editBtn.className = 'edit-btn';
+      editBtn.innerHTML = '✏️';
+      editBtn.title = 'Edit week';
+      editBtn.onclick = (e) => { e.stopPropagation(); editWeek(week.id); };
+      item.appendChild(editBtn);
+
+      const del = document.createElement('button');
+      del.className = 'week-delete';
+      del.innerHTML = '&times;';
+      del.title = 'Delete week';
+      del.onclick = (e) => { e.stopPropagation(); deleteWeek(week.id); };
+      item.appendChild(del);
+    }
+    list.appendChild(item);
+  });
+  container.innerHTML = '';
+  container.appendChild(list);
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+async function deleteWeek(id) {
+  if (!isAdmin) return;
+  if (!confirm('Delete this week? This cannot be undone.')) return;
+  try {
+    await deleteDoc(doc(db, "weeks", id));
+  } catch (e) {
+    alert('Could not delete week: ' + e.message);
+  }
+}
+
+/* ---------- Add/Edit week screen logic ---------- */
+function addWordToDraft() {
+  const enInput = document.getElementById('newWordEn');
+  const thInput = document.getElementById('newWordTh');
+  const en = enInput.value.trim();
+  const th = thInput.value.trim();
+  if (!en || !th) return;
+  draftWords.push({ en, th });
+  enInput.value = '';
+  thInput.value = '';
+  enInput.focus();
+  renderDraftWords();
+}
+
+function removeDraftWord(index) {
+  draftWords.splice(index, 1);
+  renderDraftWords();
+}
+
+function renderDraftWords() {
+  const table = document.getElementById('draftWordTable');
+  if (draftWords.length === 0) {
+    table.innerHTML = '<div class="empty-msg" style="margin-top:10px;">No words added yet.</div>';
+    return;
+  }
+  table.innerHTML = '';
+  draftWords.forEach((w, i) => {
+    const row = document.createElement('div');
+    row.className = 'word-row';
+    row.innerHTML = `<span>${escapeHtml(w.en)} — ${escapeHtml(w.th)}</span>`;
+    const removeBtn = document.createElement('button');
+    removeBtn.className = 'remove-word';
+    removeBtn.innerHTML = '&times;';
+    removeBtn.onclick = () => removeDraftWord(i);
+    row.appendChild(removeBtn);
+    table.appendChild(row);
+  });
+}
+
+async function saveNewWeek() {
+  if (!isAdmin) return;
+  const nameInput = document.getElementById('newWeekName');
+  const name = nameInput.value.trim() || `Week ${weeks.length + 1}`;
+  if (draftWords.length === 0) {
+    alert('Add at least one word before saving.');
+    return;
+  }
+  try {
+    if (editingWeekId) {
+      await updateDoc(doc(db, "weeks", editingWeekId), {
+        name: name,
+        words: draftWords.slice()
+      });
+    } else {
+      await addDoc(collection(db, "weeks"), {
+        name: name,
+        words: draftWords.slice(),
+        createdAt: Date.now()
+      });
+    }
+    editingWeekId = null;
+    showHomeScreen();
+  } catch (e) {
+    alert('Could not save week: ' + e.message);
+  }
+}
+
+/* ---------- Quiz logic ---------- */
 function shuffle(arr) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -184,18 +467,39 @@ function shuffle(arr) {
   return a;
 }
 
+function startQuiz(week) {
+  currentWeek = week;
+  score = 0;
+  current = 0;
+  missed = [];
+  order = shuffle([...Array(week.words.length).keys()]);
+  document.getElementById('quizWeekTitle').textContent = `🐝 ${week.name}`;
+  switchScreen('quizScreen');
+  loadWord();
+}
+
+function restartCurrentWeek() {
+  if (currentWeek) startQuiz(currentWeek);
+}
+
 function loadWord() {
-  document.getElementById('progress').textContent = `Word ${current + 1} of ${words.length}`;
+  document.getElementById('progress').textContent = `Word ${current + 1} of ${currentWeek.words.length}`;
   document.getElementById('answerInputEn').value = '';
   document.getElementById('answerInputTh').value = '';
+  document.getElementById('answerInputEn').disabled = false;
+  document.getElementById('answerInputTh').disabled = false;
   document.getElementById('feedback').textContent = '';
+  document.getElementById('compareBox').style.display = 'none';
+  document.getElementById('continueBtn').style.display = 'none';
+  document.getElementById('checkSkipRow').style.display = 'flex';
   document.getElementById('answerInputEn').focus();
   updateScore();
   setTimeout(speakWord, 300);
 }
 
 function speakWord() {
-  const w = words[order[current]];
+  if (!currentWeek) return;
+  const w = currentWeek.words[order[current]];
   if ('speechSynthesis' in window) {
     const utter = new SpeechSynthesisUtterance(w.en.replace('-', ' '));
     utter.lang = 'en-US';
@@ -205,45 +509,61 @@ function speakWord() {
   }
 }
 
-function checkAnswer() {
-  const w = words[order[current]];
-  const inputEn = document.getElementById('answerInputEn').value.trim().toLowerCase();
-  const inputTh = document.getElementById('answerInputTh').value.trim();
-  const feedback = document.getElementById('feedback');
-  if (inputEn === '' && inputTh === '') return;
+function showComparison(w, inputEn, inputTh, enCorrect, thCorrect) {
+  document.getElementById('answerInputEn').disabled = true;
+  document.getElementById('answerInputTh').disabled = true;
+  document.getElementById('checkSkipRow').style.display = 'none';
+  document.getElementById('continueBtn').style.display = 'block';
 
-  const enCorrect = inputEn === w.en.toLowerCase();
-  const thCorrect = inputTh === w.th;
+  const enUserEl = document.getElementById('compareEnUser');
+  const thUserEl = document.getElementById('compareThUser');
+  enUserEl.textContent = inputEn === '' ? '(blank)' : inputEn;
+  enUserEl.className = 'compare-value ' + (enCorrect ? 'is-correct' : 'is-wrong');
+  thUserEl.textContent = inputTh === '' ? '(blank)' : inputTh;
+  thUserEl.className = 'compare-value ' + (thCorrect ? 'is-correct' : 'is-wrong');
+
+  document.getElementById('compareEnCorrectRow').style.display = enCorrect ? 'none' : 'block';
+  document.getElementById('compareEnCorrect').textContent = w.en;
+  document.getElementById('compareThCorrectRow').style.display = thCorrect ? 'none' : 'block';
+  document.getElementById('compareThCorrect').textContent = w.th;
+
+  document.getElementById('compareBox').style.display = 'block';
+}
+
+function checkAnswer() {
+  const w = currentWeek.words[order[current]];
+  const inputEnRaw = document.getElementById('answerInputEn').value.trim();
+  const inputThRaw = document.getElementById('answerInputTh').value.trim();
+  const feedback = document.getElementById('feedback');
+  if (inputEnRaw === '' && inputThRaw === '') return;
+
+  const enCorrect = inputEnRaw.toLowerCase() === w.en.toLowerCase();
+  const thCorrect = inputThRaw === w.th;
 
   if (enCorrect && thCorrect) {
     score++;
     feedback.textContent = '✅ Correct! +1 point';
     feedback.className = 'feedback correct';
-    setTimeout(nextWord, 900);
   } else {
     missed.push(w);
-    let issue = '';
-    if (!enCorrect && !thCorrect) issue = `English and Thai were both wrong`;
-    else if (!enCorrect) issue = `English spelling was wrong`;
-    else issue = `Thai translation was wrong`;
-    feedback.textContent = `❌ ${issue} — answer: "${w.en}" / ${w.th}`;
+    feedback.textContent = '❌ Not quite — check the comparison below';
     feedback.className = 'feedback wrong';
-    setTimeout(nextWord, 2000);
   }
   updateScore();
+  showComparison(w, inputEnRaw, inputThRaw, enCorrect, thCorrect);
 }
 
 function skipWord() {
-  const w = words[order[current]];
+  const w = currentWeek.words[order[current]];
   missed.push(w);
-  document.getElementById('feedback').textContent = `Skipped — answer: "${w.en}" / ${w.th}`;
+  document.getElementById('feedback').textContent = 'Skipped';
   document.getElementById('feedback').className = 'feedback wrong';
-  setTimeout(nextWord, 1800);
+  showComparison(w, '', '', false, false);
 }
 
-function nextWord() {
+function continueToNext() {
   current++;
-  if (current >= words.length) {
+  if (current >= currentWeek.words.length) {
     showDone();
   } else {
     loadWord();
@@ -251,36 +571,39 @@ function nextWord() {
 }
 
 function updateScore() {
-  document.getElementById('scoreDisplay').textContent = `Score: ${score} / ${words.length}`;
+  document.getElementById('scoreDisplay').textContent = `Score: ${score} / ${currentWeek.words.length}`;
 }
 
 function showDone() {
-  document.getElementById('quizScreen').style.display = 'none';
-  const done = document.getElementById('doneScreen');
-  done.style.display = 'block';
-  document.getElementById('finalScore').textContent = `You got ${score} out of ${words.length} correct!`;
+  switchScreen('doneScreen');
+  document.getElementById('finalScore').textContent = `You got ${score} out of ${currentWeek.words.length} correct!`;
   const missedDiv = document.getElementById('missedList');
   if (missed.length === 0) {
     missedDiv.innerHTML = '<strong>🌟 Perfect score! Great job!</strong>';
   } else {
     const uniqueMissed = [...new Map(missed.map(w => [w.en, w])).values()];
     missedDiv.innerHTML = '<strong>Words to review:</strong><br>' +
-      uniqueMissed.map(w => `${w.en} — ${w.th}`).join('<br>');
+      uniqueMissed.map(w => `${escapeHtml(w.en)} — ${escapeHtml(w.th)}`).join('<br>');
   }
 }
 
-function restart() {
-  score = 0;
-  current = 0;
-  missed = [];
-  order = shuffle([...Array(words.length).keys()]);
-  document.getElementById('doneScreen').style.display = 'none';
-  document.getElementById('quizScreen').style.display = 'block';
-  loadWord();
-}
+/* ---------- Expose functions used by inline onclick handlers ---------- */
+window.showHomeScreen = showHomeScreen;
+window.showAddWeekScreen = showAddWeekScreen;
+window.editWeek = editWeek;
+window.toggleLoginForm = toggleLoginForm;
+window.adminLogin = adminLogin;
+window.adminLogout = adminLogout;
+window.addWordToDraft = addWordToDraft;
+window.removeDraftWord = removeDraftWord;
+window.saveNewWeek = saveNewWeek;
+window.speakWord = speakWord;
+window.checkAnswer = checkAnswer;
+window.skipWord = skipWord;
+window.continueToNext = continueToNext;
+window.restartCurrentWeek = restartCurrentWeek;
 
-order = shuffle([...Array(words.length).keys()]);
-loadWord();
+listenToWeeks();
 </script>
 
 </body>
